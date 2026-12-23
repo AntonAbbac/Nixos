@@ -1,6 +1,6 @@
 {...}: {
   imports = [
-    ./hyprland
+    ./niri
     ./dev.nix
     ./themes/wineview.nix
   ];
