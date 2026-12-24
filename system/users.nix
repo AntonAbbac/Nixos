@@ -45,15 +45,6 @@
     });
   '';
 
-  environment.systemPackages = with pkgs; [
-    (makeDesktopItem {
-      name = "thunar-root";
-      desktopName = "Thunar (Root Total)";
-      exec = "pkexec thunar %F";
-      icon = "org.xfce.thunar";
-      categories = ["System" "FileTools" "FileManager"];
-    })
-  ];
   security.sudo = {
     enable = true;
     wheelNeedsPassword = false;
