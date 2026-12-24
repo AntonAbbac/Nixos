@@ -27,33 +27,12 @@
 
   swapDevices = [];
 
-  systemd.tmpfiles.rules = [
-    "d /mnt/storage/steamapps 0775 anton users -"
-    "Z /mnt/storage/steamapps 0775 anton users -"
-    "d /mnt/storage/steamapps 0775 miraven users -"
-    "Z /mnt/storage/steamapps 0775 miraven users -"
-  ];
-
-  environment.sessionVariables = {
-    STEAM_COMPAT_DATA_PATH = "$HOME/.local/share/Steam/steamapps/compatdata";
-  };
-
   environment.systemPackages = with pkgs; [
     r2modman
     steam-run
   ];
 
   programs.steam.enable = true;
-
-  systemd.services.r2modman-permissions = {
-    description = "Fix r2modman and game directory permissions";
-    wantedBy = ["multi-user.target"];
-    after = ["local-fs.target"];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.coreutils}/bin/chown -R miraven:users /mnt/storage/steamapps";
-    };
-  };
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
