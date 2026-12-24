@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  inputs,
   ...
 }: {
   systemd.services.lactd = {
@@ -33,6 +34,8 @@
     protontricks
     wineWow64Packages.full
     goldberg-emu
+    discord
+    inputs.horizon.packages.${pkgs.system}.horizon-launcher
   ];
 
   programs = {
@@ -96,11 +99,7 @@
           no_display = true;
 
           fps_limit = [
-            60
-            0
-            144
-            165
-            240
+            200
           ];
           fps_limit_method = "late";
           vsync = 2;

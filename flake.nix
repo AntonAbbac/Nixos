@@ -9,6 +9,8 @@
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
+    horizon.url = "github:horizon-rust/horizon";
+
     noctalia-plugins-official = {
       url = "github:noctalia-dev/official-plugins";
       flake = false;
