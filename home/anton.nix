@@ -1,9 +1,1 @@
-{...}: {
-  imports = [
-    ./niri
-    ./dev.nix
-    ./themes/unsent-letters.nix
-  ];
-
-  home.stateVersion = "26.05";
-}
+import ./. "unsent-letters"
