@@ -88,7 +88,7 @@
       nix-search = "nix search nixpkgs";
       d-nix = "nix run nixpkgs";
       stix = "nix run nixpkgs";
-      fmt-nix = "alejandra --write /etc/Frost";
+      fmt-nix = "alejandra --write /etc/Nixos";
       flake-check = "nix flake check --no-build --show-trace";
 
       ni = "npm install";
@@ -198,17 +198,17 @@
           echo "Unknown host: $host"
           return 1
         fi
-        cd /etc/Frost && git add -A && nh os switch /etc/Frost --hostname "$host"
+        cd /etc/Nixos && git add -A && nh os switch /etc/Nixos --hostname "$host"
       }
 
       alias os-switch="rebuild"
 
       rebuild-test() {
-        cd /etc/Frost && git add -A && nh os test /etc/Frost
+        cd /etc/Nixos && git add -A && nh os test /etc/Nixos
       }
 
       nix-clean() {
-        local dir="''${1:-/etc/Frost}"
+        local dir="''${1:-/etc/Nixos}"
         fd -t f -e py -x sed -i '/^[[:space:]]*#/d'
         echo "Collecting Nix garbage..."
         sudo nix-collect-garbage -d

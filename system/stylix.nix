@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   stylix = {
     enable = true;
-    image = ../assets/wallpapers/nixos.png;
+    image = ../assets/wallpapers/firewatch.png;
     fonts = {
       serif = {
         package = pkgs.dejavu_fonts;

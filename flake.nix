@@ -98,7 +98,7 @@
                   enable = true;
                   extraArgs = "--keep-since 4d --keep 3";
                 };
-                flake = "/etc/Frost";
+                flake = "/etc/Nixos";
               };
             }
           ]
@@ -110,7 +110,7 @@
     formatter.${system} = pkgs.alejandra;
 
     devShells.${system}.default = pkgs.mkShell {
-      name = "Frost-dev-shell";
+      name = "Nixos-dev-shell";
       packages = with pkgs; [
         alejandra
         deadnix

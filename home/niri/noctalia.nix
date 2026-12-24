@@ -60,7 +60,7 @@
         ];
       };
       plugin_settings."noctalia/mpvpaper" = {
-        video_directory = "/etc/Frost/assets/wallpapers";
+        video_directory = "/etc/Nixos/assets/wallpapers";
         mute = true;
         hardware_decode = true;
         auto_pause = "full";
@@ -68,7 +68,7 @@
 
       wallpaper = {
         enabled = true;
-        directory = "/etc/Frost/assets/wallpapers";
+        directory = "/etc/Nixos/assets/wallpapers";
         fill_mode = "crop";
         fill_color = config.lib.stylix.colors.withHashtag.base0D;
         transition = ["fade" "wipe" "disc" "zoom"];
