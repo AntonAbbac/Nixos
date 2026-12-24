@@ -1,43 +1,44 @@
 {pkgs, ...}: {
   stylix = {
     enable = true;
-
-    base16Scheme = {
-      base00 = "0d1821";
-      base01 = "111e2b";
-      base02 = "162435";
-      base03 = "1c2d40";
-      base04 = "243448";
-      base05 = "ddeeff";
-      base06 = "c8e8ff";
-      base07 = "ffffff";
-
-      base08 = "f08080";
-      base09 = "f0d87a";
-      base0A = "f0d87a";
-      base0B = "80e8c0";
-      base0C = "7de8d8";
-      base0D = "a8d8f0";
-      base0E = "b8a0f0";
-      base0F = "c8e8ff";
-    };
     polarity = "dark";
     image = ../../assets/wallpapers/lawliet.png;
+
+    base16Scheme = {
+      base00 = "0d1b2a";
+      base01 = "132436";
+      base02 = "1b3148";
+      base03 = "4c6680";
+      base04 = "7e97b0";
+      base05 = "d9e2ec";
+      base06 = "e6eef5";
+      base07 = "f2f7fa";
+
+      base08 = "e88a8a";
+      base09 = "e5a97c";
+      base0A = "e0c98a";
+      base0B = "7fd8a8";
+      base0C = "58bbcb";
+      base0D = "66d9d7";
+      base0E = "9aa8e8";
+      base0F = "97e0df";
+    };
+
     opacity = {
-      terminal = 0.85;
-      popups = 0.90;
+      terminal = 0.90;
+      popups = 0.92;
       applications = 1.0;
     };
 
     fonts = {
       serif = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Serif";
+        package = pkgs.ibm-plex;
+        name = "IBM Plex Serif";
       };
 
       sansSerif = {
-        package = pkgs.noto-fonts;
-        name = "Noto Sans";
+        package = pkgs.inter;
+        name = "Inter";
       };
 
       monospace = {
@@ -51,17 +52,17 @@
       };
 
       sizes = {
-        applications = 11;
-        terminal = 12;
+        applications = 10;
+        terminal = 11;
         desktop = 10;
         popups = 10;
       };
     };
 
     cursor = {
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Classic";
-      size = 20;
+      package = pkgs.phinger-cursors;
+      name = "phinger-cursors-dark";
+      size = 24;
     };
   };
 }
