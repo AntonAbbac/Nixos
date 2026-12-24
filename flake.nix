@@ -46,23 +46,30 @@
   } @ inputs: let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
+    inherit (nixpkgs) lib;
 
-    # host name -> extra hardware modules. A new machine is one line here
-    # plus hosts/<name>.nix.
     hosts = {
-      desktop = [
-        nixos-hardware.nixosModules.common-cpu-amd
-        nixos-hardware.nixosModules.common-gpu-amd
-      ];
-      laptop = [
-        nixos-hardware.nixosModules.common-pc-laptop
-      ];
+      desktop = {
+        users = ["anton"];
+        modules = [
+          nixos-hardware.nixosModules.common-cpu-amd
+          nixos-hardware.nixosModules.common-gpu-amd
+        ];
+      };
+      laptop = {
+        users = ["anton"];
+        modules = [
+          nixos-hardware.nixosModules.common-pc-laptop
+        ];
+      };
     };
 
-    mkHost = hostname: extraModules:
-      nixpkgs.lib.nixosSystem {
+    mkHost = hostname: config:
+      lib.nixosSystem {
         inherit system;
-        specialArgs = {inherit inputs;};
+        specialArgs = {
+          inherit inputs hostname;
+        };
 
         modules =
           [
@@ -79,11 +86,10 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 backupFileExtension = "backup";
-                extraSpecialArgs = {inherit inputs;};
-                users = {
-                  anton = import ./home/anton.nix;
-                  miraven = import ./home/miraven.nix;
+                extraSpecialArgs = {
+                  inherit inputs hostname;
                 };
+                users = lib.genAttrs config.users (user: import ./home/${user}.nix);
               };
 
               programs.nh = {
@@ -96,10 +102,10 @@
               };
             }
           ]
-          ++ extraModules;
+          ++ config.modules;
       };
   in {
-    nixosConfigurations = nixpkgs.lib.mapAttrs mkHost hosts;
+    nixosConfigurations = lib.mapAttrs mkHost hosts;
 
     formatter.${system} = pkgs.alejandra;
 
