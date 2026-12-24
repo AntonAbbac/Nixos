@@ -1,6 +1,7 @@
 {
   wayland.windowManager.niri.settings._children = [
-    {spawn-at-startup = ["noctalia" "syncthing" "obsidian"];}
+    {spawn-at-startup = ["syncthing" "--no-browser"];}
+    {spawn-at-startup = ["obsidian"];}
 
     {
       window-rule._children = [

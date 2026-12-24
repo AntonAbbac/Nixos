@@ -11,6 +11,11 @@
 
     horizon.url = "github:horizon-rust/horizon";
 
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     noctalia-plugins-official = {
       url = "github:noctalia-dev/official-plugins";
       flake = false;
@@ -56,12 +61,6 @@
           nixos-hardware.nixosModules.common-gpu-amd
         ];
       };
-      laptop = {
-        users = ["anton"];
-        modules = [
-          nixos-hardware.nixosModules.common-pc-laptop
-        ];
-      };
     };
 
     mkHost = hostname: config:
@@ -75,6 +74,7 @@
           [
             ./hosts/${hostname}.nix
             ./system
+            inputs.disko.nixosModules.disko
             inputs.sysc-greet.nixosModules.default
             stylix.nixosModules.stylix
             home-manager.nixosModules.home-manager

@@ -4,6 +4,7 @@
   users.users = {
     anton = {
       isNormalUser = true;
+      hashedPasswordFile = "/etc/secrets/password";
       extraGroups = [
         "wheel"
         "disk"
@@ -22,6 +23,7 @@
 
     miraven = {
       isNormalUser = true;
+      hashedPasswordFile = "/etc/secrets/password";
       extraGroups = [
         "audio"
         "gamemode"

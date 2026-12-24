@@ -194,7 +194,7 @@
 
       rebuild() {
         local host="$(hostname)"
-        if [[ "$host" != "desktop" && "$host" != "laptop" ]]; then
+        if [[ "$host" != "desktop" ]]; then
           echo "Unknown host: $host"
           return 1
         fi
@@ -209,7 +209,6 @@
 
       nix-clean() {
         local dir="''${1:-/etc/Nixos}"
-        fd -t f -e py -x sed -i '/^[[:space:]]*#/d'
         echo "Collecting Nix garbage..."
         sudo nix-collect-garbage -d
         echo "Removing dead code (deadnix)..."
